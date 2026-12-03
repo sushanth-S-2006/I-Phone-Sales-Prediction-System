@@ -1,0 +1,532 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap");
+
+:root {
+    --app-bg: #f1f3f7;
+    --surface: rgba(255, 255, 255, 0.72);
+    --surface-solid: #ffffff;
+    --text: #111827;
+    --muted: #6b7280;
+    --line: rgba(105, 121, 148, 0.18);
+    --accent: #5b5cf0;
+    --accent-soft: rgba(91, 92, 240, 0.12);
+    --accent-glow: rgba(91, 92, 240, 0.24);
+    --shadow: 0 24px 80px rgba(24, 32, 56, 0.11);
+    --chart-bg: #ffffff;
+    --chart-grid: #e7ebf2;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body,
+.stApp {
+    background:
+        radial-gradient(circle at 82% 4%, var(--accent-soft), transparent 28rem),
+        radial-gradient(circle at 12% 76%, rgba(44, 202, 180, 0.07), transparent 26rem),
+        var(--app-bg);
+    color: var(--text);
+    font-family: "Inter", sans-serif;
+}
+
+.stApp {
+    isolation: isolate;
+    transition: background-color 240ms ease, color 240ms ease;
+}
+
+.stApp::before {
+    position: fixed;
+    z-index: -1;
+    inset: 0;
+    background-image:
+        linear-gradient(var(--line) 1px, transparent 1px),
+        linear-gradient(90deg, var(--line) 1px, transparent 1px);
+    background-size: 72px 72px;
+    content: "";
+    mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.28), transparent 78%);
+    pointer-events: none;
+}
+
+.stApp::after {
+    position: fixed;
+    z-index: -1;
+    right: -12rem;
+    bottom: -18rem;
+    width: 44rem;
+    height: 44rem;
+    border: 1px solid var(--line);
+    border-radius: 50%;
+    box-shadow:
+        0 0 0 5rem rgba(255, 255, 255, 0.025),
+        0 0 0 10rem rgba(255, 255, 255, 0.018);
+    content: "";
+    pointer-events: none;
+}
+
+[data-testid="stAppViewContainer"] {
+    background: transparent;
+}
+
+[data-testid="stHeader"] {
+    background: transparent;
+}
+
+[data-testid="stMainBlockContainer"] {
+    max-width: 1380px;
+    padding: 2.25rem 3rem 6rem;
+}
+
+h1,
+h2,
+h3,
+h4,
+[data-testid="stMarkdownContainer"] h1,
+[data-testid="stMarkdownContainer"] h2,
+[data-testid="stMarkdownContainer"] h3 {
+    color: var(--text);
+    font-family: "Space Grotesk", sans-serif;
+    letter-spacing: -0.035em;
+}
+
+h1 {
+    font-size: clamp(2.25rem, 4.8vw, 4.25rem);
+    line-height: 0.98;
+}
+
+h2 {
+    font-size: clamp(1.55rem, 2.7vw, 2.25rem);
+}
+
+p,
+label,
+[data-testid="stCaptionContainer"] {
+    font-family: "Inter", sans-serif;
+}
+
+[data-testid="stCaptionContainer"],
+.muted-copy {
+    color: var(--muted);
+}
+
+.hero-copy {
+    position: relative;
+    min-height: 19rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 2.8rem 0 2.2rem;
+    animation: rise-in 650ms cubic-bezier(0.2, 0.7, 0.25, 1) both;
+}
+
+.hero-copy::before {
+    position: absolute;
+    z-index: -1;
+    top: 1.2rem;
+    left: -4.5rem;
+    width: 19rem;
+    height: 19rem;
+    border: 1px solid var(--line);
+    border-radius: 50%;
+    content: "";
+    box-shadow:
+        inset 0 0 60px var(--accent-soft),
+        0 0 90px var(--accent-soft);
+    animation: orbit-breathe 8s ease-in-out infinite;
+}
+
+.eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    color: var(--accent);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+}
+
+.eyebrow::before {
+    width: 2.2rem;
+    height: 1px;
+    background: var(--accent);
+    content: "";
+}
+
+.hero-copy h1 {
+    max-width: 850px;
+    margin: 1rem 0 1.15rem;
+    font-size: clamp(3rem, 7vw, 6.1rem);
+    font-weight: 500;
+    letter-spacing: -0.075em;
+}
+
+.hero-copy p {
+    max-width: 43rem;
+    margin: 0;
+    color: var(--muted);
+    font-size: clamp(0.95rem, 1.4vw, 1.12rem);
+    line-height: 1.75;
+}
+
+[data-testid="stRadio"] {
+    position: sticky;
+    top: 0.65rem;
+    z-index: 99;
+    width: fit-content;
+    max-width: 100%;
+    margin: 0 auto 2.2rem;
+    padding: 0.38rem;
+    overflow-x: auto;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: var(--surface);
+    box-shadow: var(--shadow);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+}
+
+[data-testid="stRadio"] [role="radiogroup"] {
+    flex-wrap: nowrap;
+    gap: 0.25rem;
+}
+
+[data-testid="stRadio"] [role="radio"] {
+    min-height: 2.35rem;
+    padding: 0.3rem 0.85rem;
+    border-radius: 999px;
+    color: var(--muted);
+    transition: color 180ms ease, background 180ms ease, transform 180ms ease;
+}
+
+[data-testid="stRadio"] [role="radio"]:hover {
+    color: var(--text);
+    transform: translateY(-1px);
+}
+
+[data-testid="stRadio"] [role="radio"][aria-checked="true"] {
+    background: linear-gradient(135deg, var(--accent), #7a64ef);
+    color: #ffffff;
+    box-shadow: 0 5px 16px var(--accent-glow);
+}
+
+[data-testid="stRadio"] [role="radio"] > div:first-child {
+    display: none;
+}
+
+[data-testid="stMetric"] {
+    min-height: 7.8rem;
+    padding: 1.2rem 1.25rem;
+    border: 1px solid var(--line);
+    border-radius: 1.25rem;
+    background: var(--surface);
+    box-shadow: 0 8px 26px rgba(27, 44, 75, 0.055);
+    animation: rise-in 520ms cubic-bezier(0.2, 0.7, 0.25, 1) both;
+    transition: transform 200ms ease, border-color 200ms ease, box-shadow 200ms ease;
+}
+
+[data-testid="stMetric"]:hover {
+    transform: translateY(-4px);
+    border-color: var(--accent);
+    box-shadow: 0 14px 34px var(--accent-glow);
+}
+
+[data-testid="stMetricLabel"] {
+    color: var(--muted);
+    font-size: 0.82rem;
+    font-weight: 600;
+}
+
+[data-testid="stMetricValue"] {
+    color: var(--text);
+    font-family: "JetBrains Mono", monospace;
+    font-size: clamp(1.25rem, 2vw, 1.8rem);
+    font-weight: 600;
+    letter-spacing: -0.055em;
+}
+
+.insight-marquee {
+    display: flex;
+    overflow: hidden;
+    margin: 0.4rem 0 1.9rem;
+    padding: 0.85rem 0;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    background: linear-gradient(90deg, transparent, var(--accent-soft), transparent);
+    color: var(--muted);
+    white-space: nowrap;
+}
+
+.insight-marquee-track {
+    display: flex;
+    min-width: max-content;
+    gap: 2.5rem;
+    animation: marquee-scroll 32s linear infinite;
+}
+
+.insight-marquee:hover .insight-marquee-track {
+    animation-play-state: paused;
+}
+
+.insight-marquee strong {
+    color: var(--text);
+    font-weight: 600;
+}
+
+[data-testid="stPlotlyChart"],
+[data-testid="stImage"],
+[data-testid="stDataFrame"],
+[data-testid="stTable"],
+[data-testid="stAlert"] {
+    border-radius: 1rem;
+}
+
+[data-testid="stPlotlyChart"],
+[data-testid="stImage"] {
+    border: 1px solid var(--line);
+    border-radius: 22px;
+    background: var(--surface);
+    box-shadow: 0 16px 48px rgba(27, 44, 75, 0.055);
+    transition: transform 280ms cubic-bezier(0.2, 0.7, 0.25, 1), border-color 280ms ease, box-shadow 280ms ease;
+}
+
+[data-testid="stPlotlyChart"]:hover,
+[data-testid="stImage"]:hover {
+    transform: translateY(-6px);
+    border-color: var(--accent);
+    box-shadow: var(--shadow);
+}
+
+@supports (animation-timeline: view()) {
+    [data-testid="stPlotlyChart"] {
+        animation: rise-in linear both;
+        animation-timeline: view();
+        animation-range: entry 0% entry 35%;
+    }
+}
+
+button[kind="primary"],
+[data-testid="stDownloadButton"] button,
+[data-testid="stFormSubmitButton"] button {
+    border: 0;
+    border-radius: 0.8rem;
+    background: linear-gradient(130deg, var(--accent), #795ff0);
+    color: #ffffff;
+    box-shadow: 0 7px 20px var(--accent-glow);
+    transition: transform 180ms ease, box-shadow 180ms ease, filter 180ms ease;
+}
+
+button[kind="primary"]:hover,
+[data-testid="stDownloadButton"] button:hover,
+[data-testid="stFormSubmitButton"] button:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.06);
+    box-shadow: 0 11px 26px var(--accent-glow);
+}
+
+button:focus-visible,
+[role="radio"]:focus-visible,
+input:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 3px;
+}
+
+[data-testid="stSidebar"] {
+    border-right: 1px solid var(--line);
+    background: linear-gradient(180deg, var(--surface), var(--app-bg));
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+}
+
+[data-testid="stSidebar"] > div:first-child {
+    background: transparent;
+}
+
+[data-testid="stSelectbox"] [data-baseweb="select"] > div,
+[data-testid="stMultiSelect"] [data-baseweb="select"] > div,
+[data-testid="stDateInput"] input {
+    border-color: var(--line);
+    border-radius: 0.75rem;
+    background: var(--surface-solid);
+    color: var(--text);
+}
+
+[data-testid="stDataFrame"],
+[data-testid="stTable"] {
+    overflow: hidden;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    box-shadow: var(--shadow);
+}
+
+[data-testid="stDataFrame"] tbody tr {
+    transition: background 160ms ease;
+}
+
+[data-testid="stDataFrame"] tbody tr:hover {
+    background: var(--accent-soft);
+}
+
+.metric-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.85rem;
+    padding: 0.25rem 0 0.4rem;
+    color: var(--text);
+    font-family: "Inter", sans-serif;
+}
+
+.metric-card {
+    position: relative;
+    min-width: 0;
+    min-height: 12.5rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 1.35rem 1.35rem 1.5rem;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: 22px;
+    background: var(--surface);
+    box-shadow: 0 10px 30px rgba(27, 44, 75, 0.07);
+    transition: transform 220ms ease, border-color 220ms ease, box-shadow 220ms ease;
+    animation: rise-in 620ms cubic-bezier(0.2, 0.7, 0.25, 1) both;
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+}
+
+.metric-card::after {
+    position: absolute;
+    inset: 0 0 auto auto;
+    width: 5rem;
+    height: 5rem;
+    border-radius: 50%;
+    background: var(--accent-glow);
+    content: "";
+    filter: blur(32px);
+    transform: translate(35%, -45%);
+}
+
+.metric-card::before {
+    position: absolute;
+    top: 1.25rem;
+    right: 1.25rem;
+    width: 0.55rem;
+    height: 0.55rem;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 18px var(--accent);
+    content: "";
+}
+
+.metric-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--accent);
+    box-shadow: 0 16px 38px var(--accent-glow);
+}
+
+.metric-card-label {
+    position: relative;
+    z-index: 1;
+    margin: 0 0 0.85rem;
+    color: var(--muted);
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.025em;
+}
+
+.metric-card-value {
+    position: relative;
+    z-index: 1;
+    overflow-wrap: anywhere;
+    color: var(--text);
+    font-family: "JetBrains Mono", monospace;
+    font-size: clamp(1.35rem, 2.3vw, 2.15rem);
+    font-weight: 600;
+    letter-spacing: -0.06em;
+    line-height: 1.25;
+}
+
+@keyframes rise-in {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes marquee-scroll {
+    to {
+        transform: translateX(-50%);
+    }
+}
+
+@keyframes orbit-breathe {
+    0%, 100% {
+        transform: scale(0.94) rotate(0deg);
+        opacity: 0.75;
+    }
+    50% {
+        transform: scale(1.06) rotate(8deg);
+        opacity: 1;
+    }
+}
+
+@media (max-width: 900px) {
+    [data-testid="stMainBlockContainer"] {
+        padding-right: 1.5rem;
+        padding-left: 1.5rem;
+    }
+
+    .metric-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    [data-testid="stMainBlockContainer"] {
+        padding: 1rem 1rem 3rem;
+    }
+
+    .hero-copy {
+        padding-top: 0.8rem;
+    }
+
+    [data-testid="stRadio"] {
+        position: sticky;
+        width: 100%;
+        border-radius: 1rem;
+    }
+
+    [data-testid="stRadio"] [role="radio"] {
+        padding-right: 0.65rem;
+        padding-left: 0.65rem;
+        font-size: 0.78rem;
+    }
+
+    .metric-grid {
+        gap: 0.7rem;
+    }
+
+    .metric-card {
+        padding: 1rem;
+        border-radius: 1rem;
+    }
+
+    .metric-card-value {
+        font-size: 1.05rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}

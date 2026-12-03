@@ -1,0 +1,33 @@
+IPHONE SALES ANALYSIS AND PREDICTION — QUICK START
+
+Requirements: Python 3.10 or newer.
+Run commands from the project root (the folder containing app.py).
+
+WINDOWS POWERSHELL
+------------------
+py -3 -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
+python -m src.generate_data
+python -m src.data_cleaning
+python -m unittest discover -s tests
+python -m streamlit run app.py
+
+If PowerShell blocks activation, use this for the current terminal only:
+Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
+Then activate the environment again.
+
+macOS / LINUX
+-------------
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+python -m src.generate_data
+python -m src.data_cleaning
+python -m unittest discover -s tests
+python -m streamlit run app.py
+
+Open the local URL printed by Streamlit (usually http://localhost:8501).
+The dashboard uses data/iphone_sales.csv by default. You can upload another
+CSV from the sidebar; required columns are listed in data/data_dictionary.md.
+Forecasts are estimates, not guaranteed future sales.
